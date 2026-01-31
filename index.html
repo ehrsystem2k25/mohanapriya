@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mohanapriya — B.Tech AI & DS | Portfolio</title>
+  <meta name="description" content="Portfolio of Mohanapriya — 3rd Year B.Tech AI & Data Science student. Projects, skills, certificates and contact." />
+  <link rel="icon" href="data:;base64,iVBORw0KGgo=" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <style>
+    :root {
+      --bg: #0a192f;
+      --card: #112240;
+      --text: #ccd6f6;
+      --muted: #8892b0;
+      --accent: #64ffda;
+      --accent-light: rgba(100, 255, 218, 0.1);
+      --border: #1d3257;
+      --shadow-color: rgba(2,12,27,0.7);
+      --radius-sm: 4px;
+      --radius-md: 6px;
+      --radius-lg: 8px;
+      --shadow-sm: 0 1px 3px var(--shadow-color);
+      --shadow-md: 0 4px 10px var(--shadow-color);
+      --size-xl: clamp(1.8rem, 3vw, 2.5rem);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; scroll-behavior: smooth; }
+
+    body {
+      font-family: Inter, system-ui, -apple-system, sans-serif;
+      background: radial-gradient(1000px 600px at 10% 10%, rgba(100, 255, 218, 0.04), transparent),
+                  radial-gradient(800px 500px at 90% 90%, rgba(100, 255, 218, 0.02), transparent),
+                  var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.45;
+      overflow: hidden; /* Prevent body scroll because the container scrolls */
+    }
+
+    a { color: var(--accent); text-decoration: none; transition: 0.2s; }
+
+    /* --- HEADER & NAV --- */
+    header {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      z-index: 1000;
+    }
+
+    .header-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 12px 20px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo { width: 45px; height: 45px; border-radius: var(--radius-lg); overflow: hidden; }
+    .logo img { width: 100%; height: 100%; object-fit: cover; }
+
+    nav { display: flex; gap: 15px; align-items: center; }
+    nav a {
+      color: var(--muted);
+      font-weight: 600;
+      position: relative;
+      padding: 5px 0;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 50%;
+      width: 0; height: 2px;
+      background: var(--accent);
+      transition: 0.3s;
+      transform: translateX(-50%);
+    }
+
+    nav a:hover, nav a.active { color: var(--accent); }
+    nav a:hover::after, nav a.active::after { width: 100%; }
+
+    .menu-toggle {
+      display: none;
+      font-size: 1.5rem;
+      color: var(--accent);
+      cursor: pointer;
+    }
+
+    /* --- SLIDE CONTAINER --- */
+    main.slide-container {
+      height: calc(100vh - 70px);
+      overflow-y: scroll;
+      scroll-snap-type: y mandatory;
+    }
+
+    main.slide-container > section {
+      min-height: calc(100vh - 70px);
+      scroll-snap-align: start;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .slide-content { max-width: 1100px; width: 100%; }
+    .slide-content h3 { text-align: center; font-size: 2rem; margin-bottom: 30px; }
+
+    .slide-content-animated {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: 0.8s ease-out;
+    }
+    .slide-content-animated.is-visible { opacity: 1; transform: translateY(0); }
+
+    /* --- HOME / HERO --- */
+    .home-content { text-align: center; }
+    .home-pic { width: 150px; height: 150px; margin: 0 auto 20px; }
+    .home-pic img { width: 100%; height: 100%; border-radius: 50%; border: 4px solid var(--accent); }
+    .actions { display: flex; gap: 15px; justify-content: center; margin-top: 25px; flex-wrap: wrap; }
+
+    /* --- COMPONENTS --- */
+    .card { background: var(--card); padding: 25px; border-radius: var(--radius-lg); border: 1px solid var(--border); box-shadow: var(--shadow-md); }
+    .btn { padding: 12px 24px; border-radius: var(--radius-md); border: 1px solid var(--accent); background: var(--accent); color: var(--bg); font-weight: 700; cursor: pointer; }
+    .btn-outline { background: transparent; color: var(--accent); }
+    .btn:hover { opacity: 0.8; }
+
+    /* --- SKILLS GRID --- */
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+    .skill .bar { height: 8px; background: var(--accent-light); border-radius: 10px; margin-top: 10px; overflow: hidden; }
+    .skill .bar i { display: block; height: 100%; background: var(--accent); width: 0; transition: 1.5s ease-in-out; }
+    .meta { display: flex; justify-content: space-between; align-items: center; }
+
+    /* --- PROJECTS --- */
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+    .proj:hover { transform: translateY(-10px); border-color: var(--accent); }
+
+    /* --- MODAL --- */
+    #modal { position: fixed; inset: 0; background: rgba(2, 12, 27, 0.85); display: flex; align-items: center; justify-content: center; opacity: 0; visibility: hidden; transition: 0.3s; z-index: 2000; }
+    #modal.show { opacity: 1; visibility: visible; }
+
+    /* --- RESPONSIVE / MOBILE --- */
+    @media (max-width: 850px) {
+      .menu-toggle { display: block; }
+      
+      nav {
+        position: fixed;
+        top: 70px; right: -100%;
+        width: 100%; height: calc(100vh - 70px);
+        background: var(--card);
+        flex-direction: column;
+        padding: 50px;
+        transition: 0.4s ease-in-out;
+      }
+
+      nav.mobile-active { right: 0; }
+      nav a { font-size: 1.5rem; }
+
+      main.slide-container { scroll-snap-type: none; overflow-y: auto; }
+      main.slide-container > section { height: auto; min-height: auto; padding: 60px 20px; }
+      
+      .skills-grid, .projects-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-content">
+      <div class="brand">
+        <div class="logo"><img src="download (1).png" alt="Logo"></div>
+        <div>
+          <div style="font-weight:800">Mohanapriya</div>
+          <div style="font-size:0.75rem;color:var(--muted)">B.Tech AI & DS</div>
+        </div>
+      </div>
+      
+      <div class="menu-toggle" id="mobile-menu-icon"><i class="fas fa-bars"></i></div>
+
+      <nav id="main-nav">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#certs">Certs</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="slide-container" id="main-container">
+    <section id="home" data-section-id="home">
+      <div class="slide-content home-content slide-content-animated">
+        <div class="home-pic">
+          <img src="https://placehold.co/150x150/64ffda/0a192f?text=MP" alt="Mohanapriya">
+        </div>
+        <h1 id="typing-name" style="font-size: var(--size-xl);"></h1>
+        <p style="color:var(--accent); font-weight:600;">3rd Year B.Tech — AI & Data Science</p>
+        <p style="color:var(--muted)">Shree Venkateshwara Hi-Tech Engineering College</p>
+        <div class="actions">
+          <a class="btn" href="#projects">View Projects</a>
+          <a class="btn btn-outline" href="#about">My Resume</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" data-section-id="about">
+      <div class="slide-content slide-content-animated">
+        <div class="card">
+          <h3>About Me</h3>
+          <p style="color:var(--muted)">I am Mohanapriya, an AI & Data Science student specialized in building ML systems and computer vision solutions. I enjoy dataset engineering and exploring deep learning with PyTorch.</p>
+          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap:15px; margin-top:20px;">
+            <div>🎓 3rd Year AI & DS</div>
+            <div>💻 Python, JS, Java</div>
+            <div>📚 PyTorch, Pandas</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" data-section-id="skills">
+      <div class="slide-content slide-content-animated">
+        <h3>Technical Skills</h3>
+        <div class="skills-grid">
+          <div class="card skill">
+            <div class="meta"><span><i class="fab fa-python"></i> Python</span><span>95%</span></div>
+            <div class="bar"><i data-percent="95"></i></div>
+          </div>
+          <div class="card skill">
+            <div class="meta"><span><i class="fas fa-brain"></i> Machine Learning</span><span>88%</span></div>
+            <div class="bar"><i data-percent="88"></i></div>
+          </div>
+          <div class="card skill">
+            <div class="meta"><span><i class="fab fa-react"></i> React</span><span>75%</span></div>
+            <div class="bar"><i data-percent="75"></i></div>
+          </div>
+          <div class="card skill">
+            <div class="meta"><span><i class="fas fa-database"></i> MySQL</span><span>80%</span></div>
+            <div class="bar"><i data-percent="80"></i></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" data-section-id="projects">
+      <div class="slide-content slide-content-animated">
+        <h3>Projects</h3>
+        <div class="projects-grid">
+          <div class="card proj" data-title="Face Attendance" data-desc="Real-time face recognition system." data-tech="Python, OpenCV">
+            <h4>Face Attendance</h4>
+            <p>Automated attendance using AI.</p>
+          </div>
+          <div class="card proj" data-title="ZARA Chatbot" data-desc="Retail query AI assistant." data-tech="Flask, GPT-API">
+            <h4>ZARA Chatbot</h4>
+            <p>Smart retail assistant.</p>
+          </div>
+          <div class="card proj" data-title="HealthLens" data-desc="Medical risk forecasting tool." data-tech="ML, Scikit-learn">
+            <h4>HealthLens</h4>
+            <p>Predictive disease analysis.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" data-section-id="contact">
+      <div class="slide-content slide-content-animated">
+        <h3>Contact</h3>
+        <form class="card" id="contact-form" style="max-width:600px; margin:0 auto; display:flex; flex-direction:column; gap:15px;">
+          <input type="text" placeholder="Name" required style="padding:12px; background:var(--bg); border:1px solid var(--border); color:white;">
+          <input type="email" placeholder="Email" required style="padding:12px; background:var(--bg); border:1px solid var(--border); color:white;">
+          <textarea placeholder="Message" style="padding:12px; background:var(--bg); border:1px solid var(--border); color:white; min-height:100px;"></textarea>
+          <button type="submit" class="btn">Send Message</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div id="modal">
+    <div class="card" style="max-width:500px; width:90%;">
+      <h3 id="m-title"></h3>
+      <p id="m-desc" style="color:var(--muted)"></p>
+      <p id="m-tech" style="font-weight:bold; color:var(--accent)"></p>
+      <button class="btn" onclick="closeModal()">Close</button>
+    </div>
+  </div>
+
+  <script>
+    // Typing Animation
+    const nameEl = document.getElementById('typing-name');
+    const nameStr = "Mohanapriya";
+    let i = 0;
+    function type() {
+      if (i < nameStr.length) {
+        nameEl.innerHTML += nameStr.charAt(i);
+        i++;
+        setTimeout(type, 150);
+      }
+    }
+    window.onload = type;
+
+    // Mobile Menu Toggle
+    const menuIcon = document.getElementById('mobile-menu-icon');
+    const nav = document.getElementById('main-nav');
+    menuIcon.onclick = () => {
+      nav.classList.toggle('mobile-active');
+      menuIcon.querySelector('i').classList.toggle('fa-bars');
+      menuIcon.querySelector('i').classList.toggle('fa-times');
+    };
+
+    // Close menu on link click
+    document.querySelectorAll('nav a').forEach(link => {
+      link.onclick = () => {
+        nav.classList.remove('mobile-active');
+        menuIcon.querySelector('i').classList.add('fa-bars');
+        menuIcon.querySelector('i').classList.remove('fa-times');
+      }
+    });
+
+    // Intersection Observer for Animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          // Trigger skill bars if in view
+          if (entry.target.parentElement.id === 'skills') {
+            entry.target.querySelectorAll('.bar i').forEach(bar => {
+              bar.style.width = bar.dataset.percent + '%';
+            });
+          }
+        }
+      });
+    }, { threshold: 0.3 });
+
+    document.querySelectorAll('.slide-content-animated').forEach(el => observer.observe(el));
+
+    // Project Modal
+    const modal = document.getElementById('modal');
+    document.querySelectorAll('.proj').forEach(p => {
+      p.onclick = () => {
+        document.getElementById('m-title').innerText = p.dataset.title;
+        document.getElementById('m-desc').innerText = p.dataset.desc;
+        document.getElementById('m-tech').innerText = "Tech: " + p.dataset.tech;
+        modal.classList.add('show');
+      }
+    });
+    function closeModal() { modal.classList.remove('show'); }
+  </script>
+</body>
+</html>
